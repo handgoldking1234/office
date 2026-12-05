@@ -700,7 +700,7 @@ async function refreshRecent(){
 $('#fchips').onclick=e=>{const f=e.target.closest('[data-f]');if(!f)return;recentF=recentF===f.dataset.f?'all':f.dataset.f;refreshRecent()};
 $('#fAll').onclick=()=>{recentF='all';refreshRecent()};
 $('#q').oninput=()=>refreshRecent();
-$('#helpBtn').onclick=()=>openSheet((b,close)=>{b.innerHTML=`<h3>사용법</h3><p><b>엑셀</b> — 셀을 누르고 위 입력줄에서 값이나 수식(=SUM 등)을 고쳐요. 원본 서식은 그대로 남아요.</p><p><b>파워포인트</b> — 개체를 눌러 끌어서 옮기고 모서리로 크기를 바꿔요. 속성에서 색·글자·순서를 고치고, 글상자·도형·이미지를 넣을 수 있어요.</p><p><b>PDF</b> — 글자와 그림(서명·도장)을 넣고, 가리기 상자로 원래 글자를 덮은 뒤 새 글자를 쓸 수 있어요. 쪽을 돌리거나 지우거나 순서를 바꿔요. <b>원래 있던 글자</b>는 그 글자를 누르면 고칠 수 있어요(원래 글자를 덮고 새 글자를 올리는 방식이라 글꼴은 조금 달라져요). 스캔한 그림 PDF의 글자는 누를 수 없으니 가리기 상자를 쓰세요.</p><p><b>워드(.docx)</b> — 문단을 눌러 바로 글자를 고치고, 아래 도구로 굵게·정렬·크기를 바꿔요. 머리글·각주는 보이지 않지만 저장할 때 그대로 남아요.</p><p><b>한글(.hwp .hwpx)</b> — 글자·표(.hwpx는 그림도)를 보기 전용으로 열어요. 고치거나 원본 모양 그대로 보여 주지는 못해요.</p><p>옛날 형식(.ppt .doc)은 열 수 없어요.</p><p><b>끌어다 놓기</b> — PC에서는 파일을 화면 아무 데나 끌어다 놓으면 바로 열려요. 여러 개를 놓으면 첫 파일을 열고 나머지는 최근 파일에 넣어요.</p><p>파일은 서버로 보내지 않고 이 기기 안에서만 처리해요. 고친 뒤에는 오른쪽 위 <b>저장</b> 버튼을 눌러 파일로 받으세요. 버튼이 파랗게 켜져 있으면 아직 파일로 저장하지 않은 거예요.</p><div class="row end"><button class="btn primary" data-a="y">확인</button></div>`;b.onclick=e=>{if(e.target.dataset.a)close(null)}});
+$('#helpBtn').onclick=()=>openSheet((b,close)=>{b.innerHTML=`<h3>사용법</h3><p><b>엑셀</b> — 셀을 누르고 위 입력줄에서 값이나 수식(=SUM 등)을 고쳐요. 원본 서식은 그대로 남아요.</p><p><b>파워포인트</b> — 개체를 눌러 끌어서 옮기고 모서리로 크기를 바꿔요. 속성에서 색·글자·순서를 고치고, 글상자·도형·이미지를 넣을 수 있어요.</p><p><b>PDF</b> — 글자와 그림(서명·도장)을 넣고, 가리기 상자로 원래 글자를 덮은 뒤 새 글자를 쓸 수 있어요. 쪽을 돌리거나 지우거나 순서를 바꿔요. <b>원래 있던 글자</b>는 그 글자를 누르면 고칠 수 있어요(원래 글자를 덮고 새 글자를 올리는 방식이라 글꼴은 조금 달라져요). 스캔한 그림 PDF의 글자는 누를 수 없으니 가리기 상자를 쓰세요. 여기서 저장한 PDF는 다시 열어도 넣은 글자·그림·가리기 상자를 그대로 옮기고 고칠 수 있어요.</p><p><b>워드(.docx)</b> — 문단을 눌러 바로 글자를 고치고, 아래 도구로 굵게·정렬·크기를 바꿔요. 머리글·각주는 보이지 않지만 저장할 때 그대로 남아요.</p><p><b>한글(.hwp .hwpx)</b> — 글자·표(.hwpx는 그림도)를 보기 전용으로 열어요. 고치거나 원본 모양 그대로 보여 주지는 못해요.</p><p>옛날 형식(.ppt .doc)은 열 수 없어요.</p><p><b>끌어다 놓기</b> — PC에서는 파일을 화면 아무 데나 끌어다 놓으면 바로 열려요. 여러 개를 놓으면 첫 파일을 열고 나머지는 최근 파일에 넣어요.</p><p>파일은 서버로 보내지 않고 이 기기 안에서만 처리해요. 고친 뒤에는 오른쪽 위 <b>저장</b> 버튼을 눌러 파일로 받으세요. 버튼이 파랗게 켜져 있으면 아직 파일로 저장하지 않은 거예요.</p><div class="row end"><button class="btn primary" data-a="y">확인</button></div>`;b.onclick=e=>{if(e.target.dataset.a)close(null)}});
 $('#navHome').onclick=()=>$('#hscroll').scrollTo({top:0,behavior:'smooth'});
 $('#fabNew').onclick=()=>openSheet((b,close)=>{b.innerHTML=`<h3>새로 만들기</h3><button class="new-btn x" data-n="newSheet"><span class="ic">${ic('sheet',22)}</span><span><b>새 엑셀</b><small>빈 시트로 시작</small></span></button><button class="new-btn p" data-n="newDeck"><span class="ic">${ic('deck',22)}</span><span><b>새 PPT</b><small>16:9 빈 발표 자료</small></span></button><button class="new-btn w" data-n="newWord"><span class="ic">${ic('doc',22)}</span><span><b>새 워드</b><small>A4 빈 문서</small></span></button>`;b.onclick=e=>{const n=e.target.closest('[data-n]');if(n){close(null);$('#'+n.dataset.n).click()}}});
 
@@ -2387,10 +2387,33 @@ async function openPdfDoc(rec){
   let pdf;
   try{pdf=await L.getDocument({data:new Uint8Array(rec.buf.slice(0))}).promise}
   catch(e){if(e&&e.name==='PasswordException')throw new Error('암호가 걸린 PDF는 열 수 없어요');throw e}
+  let orig=rec.buf.slice(0),layer=null;
+  try{const md=await pdf.getMetadata(),cu=md&&md.info&&md.info.Custom;
+    if(cu&&cu.BaroOffice){const r=await pdfTakeLayer(rec.buf);
+      if(r&&r.meta.pages.length===pdf.numPages){const p2=await L.getDocument({data:new Uint8Array(r.clean.slice(0))}).promise;if(p2.numPages===pdf.numPages){pdf=p2;orig=r.clean;layer=r.meta}}}}
+  catch(e){console.warn('pdf layer',e)}
   const v=(await pdf.getPage(1)).getViewport({scale:1});
-  doc={kind:'pdf',rec,pdf,orig:rec.buf.slice(0),zoom:1,ratio:v.height/v.width,dirty:false,psel:null,pages:[]};
-  for(let i=0;i<pdf.numPages;i++)doc.pages.push({src:i,rot:0,items:[]});
+  doc={kind:'pdf',rec,pdf,orig,zoom:1,ratio:v.height/v.width,dirty:false,psel:null,pages:[]};
+  for(let i=0;i<pdf.numPages;i++)doc.pages.push({src:i,rot:0,items:layer&&Array.isArray(layer.pages[i].items)?layer.pages[i].items:[]});
   show('pageView');setTitle();renderPdf(true);
+}
+/* 저장할 때 넣어 둔 편집 정보(글자·그림·가리기 상자)를 꺼내고, 쪽에 그려 넣었던 것은 걷어 내 깨끗한 원본을 돌려준다 */
+async function pdfTakeLayer(buf){
+  await loadLib(PDFLIB);const {PDFDocument,PDFName,PDFArray,PDFDict,decodePDFRawStream}=window.PDFLib,N=n=>PDFName.of(n);
+  const src=await PDFDocument.load(buf.slice(0),{ignoreEncryption:true,updateMetadata:false}),cx=src.context;
+  const dref=src.catalog.get(N('BaroOfficeData')),ds=dref&&cx.lookup(dref);if(!ds)return null;
+  const raw=ds.getContents&&ds.dict&&ds.dict.has(N('Filter'))&&decodePDFRawStream?decodePDFRawStream(ds).decode():ds.getContents();
+  const meta=JSON.parse(new TextDecoder().decode(raw));if(!meta||!Array.isArray(meta.pages))return null;
+  src.getPages().forEach((pg,i)=>{
+    const arr=pg.node.Contents();
+    if(arr instanceof PDFArray)for(let j=arr.size()-1;j>=0;j--){const r=arr.get(j),st=cx.lookup(r);if(st&&st.dict&&st.dict.has(N('BaroLayer'))){arr.remove(j);try{cx.delete(r)}catch(e){}}}
+    const res=pg.node.Resources(),xo=res&&res.lookup(N('XObject'));
+    if(xo instanceof PDFDict)for(const nm of (meta.pages[i]&&meta.pages[i].xo)||[]){const k=N(nm),r=xo.get(k);if(!r)continue;
+      try{const im=cx.lookup(r),sm=im&&im.dict&&im.dict.get(N('SMask'));if(sm)cx.delete(sm);cx.delete(r)}catch(e){}xo.delete(k)}
+  });
+  src.catalog.delete(N('BaroOfficeData'));try{cx.delete(dref)}catch(e){}
+  try{src.getInfoDict().delete(N('BaroOffice'))}catch(e){}
+  const u=await src.save();return{meta,clean:u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength)};
 }
 let pio;
 function renderPdf(reset){
@@ -2537,13 +2560,14 @@ function textCanvas(it,DW){
 async function buildPdfFile(){
   const edited=doc.pages.length!==doc.pdf.numPages||doc.pages.some((p,i)=>p.src!==i||p.rot||p.items.length);
   if(!edited)return{bytes:doc.orig.slice(0),name:doc.rec.name};
-  await loadLib(PDFLIB);const {PDFDocument,degrees,rgb}=window.PDFLib;
+  await loadLib(PDFLIB);const {PDFDocument,degrees,rgb,PDFName,PDFArray,PDFDict,PDFNumber,PDFString}=window.PDFLib,N=n=>PDFName.of(n);
   const src=await PDFDocument.load(doc.orig.slice(0),{ignoreEncryption:true}),out=await PDFDocument.create();
+  const xoKeys=pg=>{try{const res=pg.node.Resources(),xo=res&&res.lookup(N('XObject'));return xo instanceof PDFDict?xo.keys().map(k=>k.decodeText()):[]}catch(e){return[]}},meta={v:1,pages:[]};
   const copied=await out.copyPages(src,doc.pages.map(p=>p.src));
   for(let n=0;n<copied.length;n++){
     const pg=copied[n],P=doc.pages[n];out.addPage(pg);
     const r=(((pg.getRotation().angle+P.rot)%360)+360)%360;if(P.rot)pg.setRotation(degrees(r));
-    const {width:W,height:H}=pg.getSize(),DW=r%180?H:W,DH=r%180?W:H;
+    const {width:W,height:H}=pg.getSize(),DW=r%180?H:W,DH=r%180?W:H,xo0=new Set(xoKeys(pg));
     for(const it of P.items){
       let img,w,h;
       if(it.t==='box'){w=it.w*DW;h=it.hh*DH}
@@ -2553,7 +2577,15 @@ async function buildPdfFile(){
       if(r===0){x=dx;y=H-dy}else if(r===90){x=dy;y=dx}else if(r===180){x=W-dx;y=dy}else{x=W-dy;y=H-dx}
       if(it.t==='box'){const g=it.bg?[0,2,4].map(i=>parseInt(it.bg.substr(i,2),16)/255):[1,1,1];pg.drawRectangle({x,y,width:w,height:h,rotate:degrees(r),color:rgb(g[0],g[1],g[2])})}else pg.drawImage(img,{x,y,width:w,height:h,rotate:degrees(r)});
     }
+    let tagged=!P.items.length;
+    if(P.items.length)try{const arr=pg.node.Contents();if(arr instanceof PDFArray&&arr.size()){const st=out.context.lookup(arr.get(arr.size()-1));if(st&&st.dict){st.dict.set(N('BaroLayer'),PDFNumber.of(1));tagged=true}}}catch(e){console.warn('tag',e)}
+    meta.pages.push(tagged?{items:P.items,xo:xoKeys(pg).filter(k=>!xo0.has(k))}:null);
   }
+  // 다시 열었을 때 넣은 글자·그림을 그대로 고칠 수 있게 편집 정보를 함께 넣는다
+  if(meta.pages.every(Boolean)&&meta.pages.some(p=>p.items.length))try{
+    out.catalog.set(N('BaroOfficeData'),out.context.register(out.context.flateStream(new TextEncoder().encode(JSON.stringify(meta)))));
+    out.getInfoDict().set(N('BaroOffice'),PDFString.of('1'));
+  }catch(e){console.warn('layer save',e)}
   const u=await out.save();return{bytes:u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength),name:doc.rec.name};
 }
 const WNS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
