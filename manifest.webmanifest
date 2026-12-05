@@ -1,7 +1,7 @@
 {
   "name": "바로오피스",
   "short_name": "바로오피스",
-  "description": "광고 없이 엑셀·PPT를 바로 열고 고치는 웹 오피스",
+  "description": "광고 없이 엑셀·PPT·워드·PDF를 바로 열고 고치고, 한글(.hwp .hwpx)을 열어 보는 웹 오피스",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -42,6 +42,13 @@
             ".pptx",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             ".docx",
+            "application/x-hwp",
+            "application/haansofthwp",
+            "application/vnd.hancom.hwp",
+            ".hwp",
+            "application/hwp+zip",
+            "application/vnd.hancom.hwpx",
+            ".hwpx",
             "application/octet-stream"
           ]
         }
@@ -69,6 +76,12 @@
         ],
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [
           ".docx"
+        ],
+        "application/x-hwp": [
+          ".hwp"
+        ],
+        "application/hwp+zip": [
+          ".hwpx"
         ]
       }
     }
