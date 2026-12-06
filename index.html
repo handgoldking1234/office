@@ -152,6 +152,12 @@ table.grid{border-collapse:separate;border-spacing:0;table-layout:fixed;font-siz
 .dropmask>div{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(520px,100%);padding:44px 24px;border:2px dashed #7fb0ff;border-radius:20px;background:rgba(24,32,48,.92);color:#fff;text-align:center}
 .dropmask b{font-size:18px}.dropmask small{font-size:13px;color:#c5cbd6}
 .new-btn.w .ic{background:#e5eefc;color:#1f5fd1}
+.opz{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.opz-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:132px;padding:18px;border:2px dashed #b9c0cc;border-radius:14px;background:var(--card);color:var(--ink);text-align:center}
+.opz-drop b{font-size:15px;font-weight:600}.opz-drop small{font-size:12px;color:var(--sub)}
+.opz-btns{display:flex;gap:10px}
+.qt.opb{flex:1;flex-direction:row;min-height:56px;font-size:14px}
+body:not(.pc) .pc-only{display:none!important}
 .loading{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;place-items:center;z-index:70;color:#fff;font-weight:500}
 .loading.on{display:grid}
 
@@ -499,6 +505,16 @@ table.grid{border-collapse:separate;border-spacing:0;table-layout:fixed;font-siz
     <div class="home">
       <label class="search"><i data-ic="search" data-s="20"></i><input id="q" type="search" placeholder="최근 파일 검색" autocomplete="off" aria-label="최근 파일 검색"></label>
       <p class="note" id="appHint" hidden>Claude 앱 안에서 눌러도 선택 창이 안 뜨면 <a href="https://claude.ai/artifact/CBSrjs4D41EKJtGPq6PDWS" target="_blank" rel="noopener">크롬·사파리 브라우저에서 열기</a>를 눌러 주세요.</p>
+      <div id="openSec">
+        <div class="sec-h"><h2 class="sh">파일 열기</h2><span class="row"><button class="fc pc-only" id="devPickPc" hidden>폴더 연결</button></span></div>
+        <div class="opz">
+          <div class="opz-drop pc-only"><i data-ic="folder" data-s="30"></i><b>파일을 여기로 끌어다 놓으세요</b><small>화면 아무 데나 놓아도 열려요 · 복사한 표·글·그림은 Ctrl+V</small></div>
+          <div class="opz-btns">
+            <div class="qt opb"><i data-ic="search" data-s="20"></i>파일 찾기<input type="file" class="file-hit file-in" aria-label="파일 찾기" accept=".pdf,.docx,.hwp,.hwpx,application/x-hwp,application/haansofthwp,application/vnd.hancom.hwp,application/vnd.hancom.hwpx,application/hwp+zip,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.xlsx,.xlsm,.xls,.csv,.pptx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.ms-excel.sheet.macroEnabled.12,text/csv,text/comma-separated-values,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/octet-stream,application/zip"></div>
+            <button class="qt opb" id="pasteBtn"><i data-ic="clip" data-s="20"></i>붙여넣기</button>
+          </div>
+        </div>
+      </div>
       <div id="devSec" hidden>
         <div class="sec-h"><h2 class="sh" id="devH">휴대폰 폴더의 최근 파일</h2><span class="row"><button class="fc" data-dv="re" id="devRe" hidden>새로 고침</button><button class="fc" data-dv="off" id="devOff" hidden>연결 해제</button></span></div>
         <div class="recent" id="devList"></div>
@@ -587,6 +603,7 @@ table.grid{border-collapse:separate;border-spacing:0;table-layout:fixed;font-siz
 const IC={
 back:'<path d="m15 18-6-6 6-6"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',minus:'<path d="M5 12h14"/>',
 download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+clip:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
 folder:'<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
 doc:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
 sheet:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/>',
@@ -700,7 +717,7 @@ async function refreshRecent(){
 $('#fchips').onclick=e=>{const f=e.target.closest('[data-f]');if(!f)return;recentF=recentF===f.dataset.f?'all':f.dataset.f;refreshRecent()};
 $('#fAll').onclick=()=>{recentF='all';refreshRecent()};
 $('#q').oninput=()=>refreshRecent();
-$('#helpBtn').onclick=()=>openSheet((b,close)=>{b.innerHTML=`<h3>사용법</h3><p><b>엑셀</b> — 셀을 누르고 위 입력줄에서 값이나 수식(=SUM 등)을 고쳐요. 원본 서식은 그대로 남아요.</p><p><b>파워포인트</b> — 개체를 눌러 끌어서 옮기고 모서리로 크기를 바꿔요. 속성에서 색·글자·순서를 고치고, 글상자·도형·이미지를 넣을 수 있어요.</p><p><b>PDF</b> — 글자와 그림(서명·도장)을 넣고, 가리기 상자로 원래 글자를 덮은 뒤 새 글자를 쓸 수 있어요. 쪽을 돌리거나 지우거나 순서를 바꿔요. <b>원래 있던 글자</b>는 그 글자를 누르면 고칠 수 있어요(원래 글자를 덮고 새 글자를 올리는 방식이라 글꼴은 조금 달라져요). 스캔한 그림 PDF의 글자는 누를 수 없으니 가리기 상자를 쓰세요. 여기서 저장한 PDF는 다시 열어도 넣은 글자·그림·가리기 상자를 그대로 옮기고 고칠 수 있어요.</p><p><b>워드(.docx)</b> — 문단을 눌러 바로 글자를 고치고, 아래 도구로 굵게·정렬·크기를 바꿔요. 머리글·각주는 보이지 않지만 저장할 때 그대로 남아요.</p><p><b>한글(.hwp .hwpx)</b> — 글자·표(.hwpx는 그림도)를 보기 전용으로 열어요. 고치거나 원본 모양 그대로 보여 주지는 못해요.</p><p>옛날 형식(.ppt .doc)은 열 수 없어요.</p><p><b>끌어다 놓기</b> — PC에서는 파일을 화면 아무 데나 끌어다 놓으면 바로 열려요. 여러 개를 놓으면 첫 파일을 열고 나머지는 최근 파일에 넣어요.</p><p>파일은 서버로 보내지 않고 이 기기 안에서만 처리해요. 고친 뒤에는 오른쪽 위 <b>저장</b> 버튼을 눌러 파일로 받으세요. 버튼이 파랗게 켜져 있으면 아직 파일로 저장하지 않은 거예요.</p><div class="row end"><button class="btn primary" data-a="y">확인</button></div>`;b.onclick=e=>{if(e.target.dataset.a)close(null)}});
+$('#helpBtn').onclick=()=>openSheet((b,close)=>{b.innerHTML=`<h3>사용법</h3><p><b>엑셀</b> — 셀을 누르고 위 입력줄에서 값이나 수식(=SUM 등)을 고쳐요. 원본 서식은 그대로 남아요.</p><p><b>파워포인트</b> — 개체를 눌러 끌어서 옮기고 모서리로 크기를 바꿔요. 속성에서 색·글자·순서를 고치고, 글상자·도형·이미지를 넣을 수 있어요.</p><p><b>PDF</b> — 글자와 그림(서명·도장)을 넣고, 가리기 상자로 원래 글자를 덮은 뒤 새 글자를 쓸 수 있어요. 쪽을 돌리거나 지우거나 순서를 바꿔요. <b>원래 있던 글자</b>는 그 글자를 누르면 고칠 수 있어요(원래 글자를 덮고 새 글자를 올리는 방식이라 글꼴은 조금 달라져요). 스캔한 그림 PDF의 글자는 누를 수 없으니 가리기 상자를 쓰세요. 여기서 저장한 PDF는 다시 열어도 넣은 글자·그림·가리기 상자를 그대로 옮기고 고칠 수 있어요.</p><p><b>워드(.docx)</b> — 문단을 눌러 바로 글자를 고치고, 아래 도구로 굵게·정렬·크기를 바꿔요. 머리글·각주는 보이지 않지만 저장할 때 그대로 남아요.</p><p><b>한글(.hwp .hwpx)</b> — 글자·표(.hwpx는 그림도)를 보기 전용으로 열어요. 고치거나 원본 모양 그대로 보여 주지는 못해요.</p><p>옛날 형식(.ppt .doc)은 열 수 없어요.</p><p><b>붙여넣기</b> — 홈 화면에서 붙여넣기(PC는 Ctrl+V)를 하면 복사한 파일은 그대로 열고, 표는 새 엑셀, 글은 새 워드, 그림은 새 PDF로 열어요.</p><p><b>끌어다 놓기</b> — PC에서는 파일을 화면 아무 데나 끌어다 놓으면 바로 열려요. 여러 개를 놓으면 첫 파일을 열고 나머지는 최근 파일에 넣어요.</p><p>파일은 서버로 보내지 않고 이 기기 안에서만 처리해요. 고친 뒤에는 오른쪽 위 <b>저장</b> 버튼을 눌러 파일로 받으세요. 버튼이 파랗게 켜져 있으면 아직 파일로 저장하지 않은 거예요.</p><div class="row end"><button class="btn primary" data-a="y">확인</button></div>`;b.onclick=e=>{if(e.target.dataset.a)close(null)}});
 $('#navHome').onclick=()=>$('#hscroll').scrollTo({top:0,behavior:'smooth'});
 $('#fabNew').onclick=()=>openSheet((b,close)=>{b.innerHTML=`<h3>새로 만들기</h3><button class="new-btn x" data-n="newSheet"><span class="ic">${ic('sheet',22)}</span><span><b>새 엑셀</b><small>빈 시트로 시작</small></span></button><button class="new-btn p" data-n="newDeck"><span class="ic">${ic('deck',22)}</span><span><b>새 PPT</b><small>16:9 빈 발표 자료</small></span></button><button class="new-btn w" data-n="newWord"><span class="ic">${ic('doc',22)}</span><span><b>새 워드</b><small>A4 빈 문서</small></span></button>`;b.onclick=e=>{const n=e.target.closest('[data-n]');if(n){close(null);$('#'+n.dataset.n).click()}}});
 
@@ -781,10 +798,13 @@ window.addEventListener('drop',async e=>{
   const fs=[...e.dataTransfer.files];if(!fs.length)return;
   let h=null;
   if(fs.length===1&&fsOk()){try{const it=e.dataTransfer.items&&e.dataTransfer.items[0];if(it&&it.getAsFileSystemHandle){const x=await it.getAsFileSystemHandle();if(x&&x.kind==='file')h=x}}catch(err){}}
+  await openFiles(fs,h);
+});
+async function openFiles(fs,h){
   let kept=0;for(const f of fs.slice(1)){const r=await fileToRec(f,true);if(r){await IDB.put({...r});kept++}}
   await openFile(fs[0],h);
   if(kept)toast(`나머지 ${kept}개는 최근 파일에 넣었어요`,3500);
-});
+}
 window.addEventListener('dragend',()=>{dragDepth=0;dropMask(false)});
 async function sniffKind(buf){
   const u=new Uint8Array(buf,0,Math.min(1024,buf.byteLength));let h='';for(let i=0;i<u.length;i++)h+=String.fromCharCode(u[i]);
@@ -2732,17 +2752,79 @@ async function buildWordFile(){
 /* ================================================================
    새 워드 · 한글(.hwp .hwpx) 보기
    ================================================================ */
-$('#newWord').onclick=async()=>{
+async function makeDocx(paras){
   const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',z=new JSZip();
   z.file('[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
   z.file('_rels/.rels',X+'<Relationships xmlns="'+RELNS+'"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
   z.file('word/_rels/document.xml.rels',X+'<Relationships xmlns="'+RELNS+'"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
   z.file('word/styles.xml',X+'<w:styles xmlns:w="'+WNS+'"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="맑은 고딕" w:eastAsia="맑은 고딕" w:hAnsi="맑은 고딕" w:cs="Times New Roman"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="259" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>');
-  z.file('word/document.xml',X+'<w:document xmlns:w="'+WNS+'"><w:body><w:p/><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1701" w:right="1440" w:bottom="1440" w:left="1440" w:header="851" w:footer="992" w:gutter="0"/></w:sectPr></w:body></w:document>');
-  const buf=await z.generateAsync({type:'arraybuffer',compression:'DEFLATE'});
+  z.file('word/document.xml',X+'<w:document xmlns:w="'+WNS+'"><w:body>'+(paras&&paras.length?paras.map(t=>t?'<w:p><w:r><w:t xml:space="preserve">'+esc(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'')+'</w:t></w:r></w:p>':'<w:p/>').join(''):'<w:p/>')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1701" w:right="1440" w:bottom="1440" w:left="1440" w:header="851" w:footer="992" w:gutter="0"/></w:sectPr></w:body></w:document>');
+  return z.generateAsync({type:'arraybuffer',compression:'DEFLATE'});
+}
+$('#newWord').onclick=async()=>{
+  const buf=await makeDocx();
   await openRecord({id:'n'+Date.now(),name:'새 문서.docx',kind:'word',buf,updated:Date.now()});
   if(doc&&doc.kind==='word')focusWp(0,0);
 };
+
+/* ================================================================
+   클립보드 붙여넣기: 파일은 그대로 열고, 표는 새 엑셀, 글은 새 워드, 그림은 새 PDF로
+   ================================================================ */
+const isPc=(()=>{try{return matchMedia('(hover:hover) and (pointer:fine)').matches}catch(e){return false}})();
+document.body.classList.toggle('pc',isPc);
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())};
+async function pasteText(text){
+  const t=String(text||'').replace(/\r\n?/g,'\n').replace(/\n+$/,'');if(!t.trim())return false;
+  const lines=t.split('\n');
+  if(lines.some(l=>l.includes('\t'))){
+    const num=v=>{const x=v.trim();if(/^-?(0|[1-9]\d{0,2}(,\d{3})+|[1-9]\d*)(\.\d+)?$/.test(x)||/^-?0\.\d+$/.test(x)){const n=+x.replace(/,/g,'');if(isFinite(n)&&String(Math.abs(n)).replace('.','').length<=15)return n}return v};
+    const aoa=lines.map(l=>l.split('\t').map(c=>c===''?null:num(c))),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'Sheet1');
+    await openRecord({id:'n'+Date.now(),name:`붙여넣은 표 ${stamp()}.xlsx`,kind:'sheet',buf:XLSX.write(wb,{bookType:'xlsx',type:'array'}),updated:Date.now()},true);
+    toast('복사한 표를 새 엑셀로 열었어요',3000);
+  }else{
+    await openRecord({id:'n'+Date.now(),name:`붙여넣은 글 ${stamp()}.docx`,kind:'word',buf:await makeDocx(lines),updated:Date.now()},true);
+    toast('복사한 글을 새 워드로 열었어요',3000);
+  }
+  return true;
+}
+async function pasteImage(blob){
+  $('#loading').classList.add('on');
+  try{
+    await loadLib(PDFLIB);const {PDFDocument}=window.PDFLib,out=await PDFDocument.create();
+    let bytes=new Uint8Array(await blob.arrayBuffer()),jpg=/jpe?g/i.test(blob.type);
+    if(!jpg&&!/png/i.test(blob.type)){const bm=await createImageBitmap(blob),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);bytes=new Uint8Array(await (await new Promise(r=>c.toBlob(r,'image/png'))).arrayBuffer())}
+    const img=jpg?await out.embedJpg(bytes):await out.embedPng(bytes),land=img.width>img.height,PW=land?842:595,PH=land?595:842,M=28,k=Math.min((PW-M*2)/img.width,(PH-M*2)/img.height,1.5),w=img.width*k,h=img.height*k;
+    out.addPage([PW,PH]).drawImage(img,{x:(PW-w)/2,y:PH-M-h,width:w,height:h});
+    const u=await out.save();
+    await openRecord({id:'n'+Date.now(),name:`붙여넣은 그림 ${stamp()}.pdf`,kind:'pdf',buf:u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength),updated:Date.now()},true);
+    toast('복사한 그림을 새 PDF로 열었어요. 글자·서명을 올릴 수 있어요',3500);
+  }catch(e){console.error(e);toast('그림을 붙여넣지 못했어요')}
+  finally{$('#loading').classList.remove('on')}
+}
+const NO_CLIP='붙여넣을 내용이 없어요. 파일·표·글·그림을 먼저 복사해 주세요';
+/* Ctrl+V(또는 길게 눌러 붙여넣기): 홈 화면에서만 받는다. 편집 화면의 붙여넣기는 그대로 둔다 */
+document.addEventListener('paste',async e=>{
+  if(!$('#home').classList.contains('on'))return;
+  const t=e.target;if(t&&t.closest&&t.closest('input,textarea,[contenteditable]'))return;
+  const cd=e.clipboardData;if(!cd)return;e.preventDefault();
+  const fs=[...cd.files],text=cd.getData('text/plain'),docs=fs.filter(f=>!/^image\//.test(f.type));
+  if(docs.length)return openFiles(docs);
+  if(text&&text.trim())return pasteText(text);   // 엑셀에서 복사하면 그림도 같이 오므로 글을 먼저 본다
+  if(fs.length)return pasteImage(fs[0]);
+  toast(NO_CLIP,3500);
+});
+$('#pasteBtn').onclick=async()=>{
+  const hint=isPc?'이 화면에서 Ctrl+V를 눌러 주세요':'클립보드 읽기를 허용해 주세요. 안 되면 파일 찾기를 써 주세요';
+  if(!navigator.clipboard||(!navigator.clipboard.read&&!navigator.clipboard.readText)){toast(hint,4000);return}
+  try{
+    let text='',img=null;
+    if(navigator.clipboard.read){for(const it of await navigator.clipboard.read()){if(!text&&it.types.includes('text/plain'))text=await (await it.getType('text/plain')).text();const ty=it.types.find(x=>/^image\//.test(x));if(!img&&ty)img=await it.getType(ty)}}
+    else text=await navigator.clipboard.readText();
+    if(text&&text.trim())await pasteText(text);else if(img)await pasteImage(img);
+    else toast(isPc?'표·글·그림이 없어요. 복사한 파일은 이 화면에서 Ctrl+V로 붙여넣어 주세요':NO_CLIP,4500);
+  }catch(e){console.warn('clipboard',e);toast(hint,4000)}
+};
+
 
 /* 복합 파일(CFB) 읽기: .hwp는 옛 오피스와 같은 그릇 안에 스트림으로 들어 있다 */
 function cfbRead(buf){
@@ -2886,7 +2968,7 @@ const DEV_EXT=['xlsx','xlsm','xls','csv','pptx','pdf','docx','hwp','hwpx'];
 async function scanDir(dir,depth,out){for await(const [name,h] of dir.entries()){if(out.length>=400)return;if(h.kind==='file'){const ext=extOf(name);if(DEV_EXT.includes(ext)){try{const f=await h.getFile();out.push({name,h,t:f.lastModified,ext})}catch(e){}}}else if(depth>0){try{await scanDir(h,depth-1,out)}catch(e){}}}}
 function ago(t){const m=Math.floor((Date.now()-t)/60000);return m<1?'방금 전':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':fmtDate(t)}
 function renderDev(){
-  const sec=$('#devSec');if(!dirOk()){sec.hidden=true;return}sec.hidden=false;
+  const sec=$('#devSec');$('#devPickPc').hidden=!dirOk()||!!devDir;if(!dirOk()||(isPc&&!devDir)){sec.hidden=true;return}sec.hidden=false;
   const box=$('#devList'),note=$('#devNote');$('#devRe').hidden=$('#devOff').hidden=!devDir||devNeed;
   if(!devDir){$('#devH').textContent='휴대폰 폴더의 최근 파일';box.innerHTML=`<button class="qt" data-dv="pick" style="flex:1;flex-direction:row;min-height:56px">${ic('folder',22)}폴더 연결하기</button>`;note.textContent='카톡 파일이 있는 폴더(다운로드 › KakaoTalk)를 한 번 연결하면, 그 폴더의 파일이 최근 순으로 여기에 나와요. 다운로드 폴더 전체는 휴대폰이 막아 두어서 그 안의 폴더를 골라야 해요.';return}
   $('#devH').textContent=`${devDir.name} 폴더의 최근 파일`;
@@ -2896,10 +2978,10 @@ function renderDev(){
   box.innerHTML=devFiles.slice(0,30).map((f,i)=>{const K=KINDS[EXT_KIND[f.ext]||'sheet'];return `<button class="rc" data-dv="open" data-i="${i}"><span class="ic ${K.c}">${ic(K.i,22)}</span><span class="nm"><b>${ago(f.t)}</b><small>${esc(f.name)}</small></span></button>`}).join('');
 }
 async function loadDev(){devFiles=[];try{await scanDir(devDir,2,devFiles)}catch(e){console.warn('scan',e)}devFiles.sort((a,b)=>b.t-a.t);renderDev()}
-$('#devSec').onclick=async e=>{
-  const b=e.target.closest('[data-dv]');if(!b)return;const a=b.dataset.dv;
+$('#devPickPc').onclick=$('#devSec').onclick=async e=>{
+  const b=e.target.closest('[data-dv]')||(e.currentTarget.id==='devPickPc'?e.currentTarget:null);if(!b)return;const a=b.dataset.dv||'pick';
   try{
-    if(a==='pick'){devDir=await window.showDirectoryPicker({id:'baro-dir',mode:'read',startIn:'downloads'});devNeed=false;IDB.put({id:'__dir',h:devDir});$('#devList').innerHTML='<div class="empty">읽는 중…</div>';await loadDev()}
+    if(a==='pick'){devDir=await window.showDirectoryPicker({id:'baro-dir',mode:'read',startIn:'downloads'});devNeed=false;IDB.put({id:'__dir',h:devDir});renderDev();$('#devList').innerHTML='<div class="empty">읽는 중…</div>';await loadDev()}
     else if(a==='grant'){if(await devDir.requestPermission({mode:'read'})==='granted'){devNeed=false;await loadDev()}}
     else if(a==='re')await loadDev();
     else if(a==='off'){devDir=null;devFiles=[];IDB.del('__dir');renderDev()}
